@@ -11,8 +11,8 @@ export default function OtherScreen() {
   const [reloadCounter, setReloadCounter] = useState(0);
   const [error, setError] = useState<string | null>(null);
   
-  const imageUrl = `https://place.dog/400/400?reload=${reloadCounter}`;
-  const imageLength = width * 0.95;
+  const imageLength = Math.round(width * 0.95);
+  const imageUrl = `https://place.dog/${imageLength}/${imageLength}?reload=${reloadCounter}`;
 
   const reload = () => {
     setReloadCounter((c) => c + 1);
@@ -22,7 +22,11 @@ export default function OtherScreen() {
   return (
     <View style={[styles.container, { backgroundColor: colors.background }]}>
     
-      <View style={[styles.imageWrapper, { width: imageLength, height: imageLength }]}>
+      <View style={[
+        styles.imageWrapper,
+        { width: imageLength, height: imageLength },
+        !loading && !error && styles.imageWrapperShadow
+      ]}>
         <Image
           source={imageUrl}
           key={reloadCounter}
@@ -67,6 +71,14 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
     marginBottom: 32
+  },
+  imageWrapperShadow: {
+    boxShadow: [{
+      offsetX: 15,
+      offsetY: 15,
+      blurRadius: 15,
+      color: "#998899"
+    }]
   },
   image: {
     position: "absolute",
