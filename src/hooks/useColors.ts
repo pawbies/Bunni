@@ -8,4 +8,4 @@ export const useColors = (): ThemeMode => {
     return defaultTheme.dark;
   else
     return defaultTheme.light;
-}
+};
