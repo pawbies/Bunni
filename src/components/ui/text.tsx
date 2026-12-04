@@ -11,7 +11,7 @@ export default function Text({ muted = false, style, ...props }: TextProps) {
   return (
     <RNText
       {...props}
-        style={[{ color: muted ? colors.textMuted : colors.text }, style]}
+      style={[{ color: muted ? colors.textMuted : colors.text }, style]}
     />
   );
 }

@@ -1,4 +1,4 @@
-import { defaultTheme, ThemeMode } from "@/constants/theme";
+import { defaultTheme, ThemeMode } from "@/constants/themes";
 import { useColorScheme } from "react-native";
 
 export const useColors = (): ThemeMode => {

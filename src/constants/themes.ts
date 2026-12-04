@@ -5,8 +5,8 @@ export type ThemeMode = {
 }
 
 export type Theme = {
-    light: ThemeMode,
-    dark: ThemeMode
+  light: ThemeMode,
+  dark: ThemeMode
 };
 
 export const defaultTheme: Theme = {
