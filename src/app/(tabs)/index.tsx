@@ -1,3 +1,4 @@
+import Hi from "@/components/home/hi";
 import Text from "@/components/ui/text";
 import { useColors } from "@/hooks/useColors";
 import { Image } from "expo-image";
@@ -45,6 +46,8 @@ export default function HomeScreen() {
           />
         </Pressable>
       </Animated.View>
+
+      <Hi />
     </View>
   );
 }
@@ -57,6 +60,7 @@ const styles = StyleSheet.create({
   },
   spinBox: {
     marginTop: 40,
+    marginBottom: 40
   },
   button: {
     padding: 10,
