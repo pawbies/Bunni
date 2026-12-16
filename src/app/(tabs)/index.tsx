@@ -1,5 +1,6 @@
 import Hi from "@/components/home/hi";
 import Text from "@/components/ui/text";
+import { useOnboardingContext } from "@/context/onboarding";
 import { useColors } from "@/hooks/useColors";
 import { Image } from "expo-image";
 import { Dimensions, Pressable, StyleSheet, View } from "react-native";
@@ -9,12 +10,15 @@ import Animated, {
   useSharedValue,
   withTiming,
 } from 'react-native-reanimated';
+import { scheduleOnRN } from "react-native-worklets";
 
 const bunnyImage = require("@/assets/images/android-icon-foreground.png");
 
 export default function HomeScreen() {
   const { width } = Dimensions.get("window");
   const colors = useColors();
+
+  const { setOnboardingCompleted } = useOnboardingContext();
 
   const isSpinning = useSharedValue(false);
   const spinDegrees = useSharedValue(0);
@@ -30,7 +34,11 @@ export default function HomeScreen() {
     spinDegrees.value = withTiming(spinDegrees.value + 360, {
       duration: 3000,
       easing: Easing.bezier(0.9, 0.65, 0, 1),
-    }, () => { isSpinning.value = false; spinDegrees.value = 0; })
+    }, () => {
+      isSpinning.value = false; 
+      spinDegrees.value = 0;
+      scheduleOnRN(setOnboardingCompleted, false);
+    })
   };
 
   return (
