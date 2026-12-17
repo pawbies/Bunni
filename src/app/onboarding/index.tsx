@@ -1,13 +1,17 @@
 import BunniLogo from "@/components/onboarding/bunni-logo";
 import Text from "@/components/ui/text";
-import { useOnboardingContext } from "@/context/onboarding";
+import { useRouter } from "expo-router";
 import { Pressable, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 
-export default function WelcomeScreen() {
-  const { setOnboardingCompleted } = useOnboardingContext();
+export default function OnboardingScreen() {
   const insets = useSafeAreaInsets();
+  const router = useRouter();
+
+  const next = () => {
+    router.push("/onboarding/features");
+  };
 
   return (
     <View style={[styles.container, { paddingTop: insets.top, paddingBottom: insets.bottom }]}>
@@ -18,10 +22,10 @@ export default function WelcomeScreen() {
       <BunniLogo />
 
       <Pressable
-        onPress={() => setOnboardingCompleted(true)}
+        onPress={next}
         style={styles.button}
       >
-        <Text>Come in</Text>
+        <Text>See features</Text>
       </Pressable>
     </View>
   );
